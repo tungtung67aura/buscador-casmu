@@ -138,7 +138,9 @@ var DL=['L','M','X','J','V','S','D'];
 var DT=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
 function fold(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
 function hm(m){var h=Math.floor(m/60),mi=m%60;return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi;}
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&','<':'<','>':'>','"':'"'}[c];});}
+var AMP=String.fromCharCode(38);
+var ENT={'&':AMP+'amp;','<':AMP+'lt;','>':AMP+'gt;','"':AMP+'quot;'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return ENT[c];});}
 function dayList(ds){
   ds=ds.slice().sort(function(a,b){return a-b});
   // runs of 3+ consecutive -> "Lun a Vie"
